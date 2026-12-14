@@ -7,6 +7,7 @@ export default defineConfig({
   reporter: [
     ['list'],
     ['html', { outputFolder: 'playwright-report', open: 'never' }],
+    ['allure-playwright', { resultsDir: 'allure-results' }],
   ],
   use: {
     baseURL: process.env.API_BASE_URL ?? 'https://jsonplaceholder.typicode.com',

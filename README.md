@@ -14,7 +14,7 @@ not part of the Karate feature suite.
 
 ## Prerequisites
 
-- Node.js 20 or newer
+- Node.js 22.18 or newer
 - npm
 - Internet access to `https://jsonplaceholder.typicode.com`
 
@@ -40,6 +40,14 @@ npm run test:users
 npm run test:get
 npm run test:post
 npm run typecheck
+```
+
+The Playwright HTML and Allure reports are generated in `playwright-report/`
+and `allure-report/`, respectively. Generate the Allure report after running
+tests with:
+
+```powershell
+npm run report:allure
 ```
 
 The API base URL defaults to JSONPlaceholder. Override it with `API_BASE_URL`

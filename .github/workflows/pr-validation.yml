@@ -13,17 +13,23 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js 20
+      - name: Set up Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: npm
 
       - name: Install dependencies
+        id: install_dependencies
         run: npm ci
 
       - name: Run smoke tests
+        id: run_tests
         run: npm run test:smoke
+
+      - name: Generate Allure report
+        if: always() && steps.install_dependencies.outcome == 'success' && steps.run_tests.outcome != 'skipped'
+        run: npm run report:allure
 
       - name: Upload test reports
         if: always()
@@ -31,6 +37,8 @@ jobs:
         with:
           name: playwright-pr-smoke-reports
           path: |
+            allure-report/
+            allure-results/
             playwright-report/
             test-results/
           if-no-files-found: warn

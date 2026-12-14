@@ -4,7 +4,7 @@
   "private": true,
   "description": "Playwright TypeScript API tests for the JSONPlaceholder example features",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "test": "playwright test",
@@ -16,11 +16,14 @@
     "test:users": "playwright test --grep @users",
     "test:get": "playwright test --grep @get",
     "test:post": "playwright test --grep @post",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "report:allure": "allure generate allure-results --clean -o allure-report"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12",
+    "allure": "^3.34.1",
+    "allure-playwright": "^3.16.0",
     "typescript": "^5.9.3"
   }
 }
