@@ -10,6 +10,7 @@
     "test": "playwright test",
     "test:smoke": "playwright test --grep @smoke",
     "test:regression": "playwright test --grep @regression",
+    "test:ui": "playwright test --grep @ui",
     "test:comments": "playwright test --grep @comments",
     "test:posts": "playwright test --grep @posts",
     "test:todos": "playwright test --grep @todos",

@@ -1,4 +1,4 @@
-# Playwright TypeScript API tests
+# Playwright TypeScript tests
 
 This is an independent TypeScript/Playwright project alongside the existing
 Karate/Maven tests. It ports all four Karate feature files:
@@ -7,10 +7,12 @@ Karate/Maven tests. It ports all four Karate feature files:
 - `posts.spec.ts` — 12 tests
 - `todos.spec.ts` — 7 tests
 - `users.spec.ts` — 3 tests, including the sensitive-value masking scenario
+- `tests/ui/navigation.spec.ts` — a headless browser navigation flow using local HTML fixtures
 
-The total is 31 tests, including each Karate scenario-outline example as an
-individual Playwright test. Java-only `TestUtilitiesTest` JUnit unit tests are
-not part of the Karate feature suite.
+The four API specs contain 31 tests, including each Karate scenario-outline
+example as an individual Playwright test. The additional UI test demonstrates
+navigation between two local pages. Java-only `TestUtilitiesTest` JUnit unit
+tests are not part of the Karate feature suite.
 
 ## Prerequisites
 
@@ -24,6 +26,7 @@ From this directory:
 
 ```powershell
 npm install
+npx playwright install chromium
 npm test
 ```
 
@@ -33,6 +36,7 @@ tests across all features:
 ```powershell
 npm run test:smoke
 npm run test:regression
+npm run test:ui
 npm run test:comments
 npm run test:posts
 npm run test:todos
@@ -49,6 +53,10 @@ tests with:
 ```powershell
 npm run report:allure
 ```
+
+The UI example uses Playwright's asynchronous TypeScript API. Its self-contained
+pages live in `tests/ui/fixtures/`; no application server or external UI is
+required.
 
 The API base URL defaults to JSONPlaceholder. Override it with `API_BASE_URL`
 when running against another compatible endpoint:

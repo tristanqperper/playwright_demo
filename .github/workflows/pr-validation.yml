@@ -27,6 +27,12 @@ jobs:
         id: run_tests
         run: npm run test:smoke
 
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run UI navigation test
+        run: npm run test:ui
+
       - name: Generate Allure report
         if: always() && steps.install_dependencies.outcome == 'success' && steps.run_tests.outcome != 'skipped'
         run: npm run report:allure

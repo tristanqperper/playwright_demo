@@ -10,6 +10,7 @@ export default defineConfig({
     ['allure-playwright', { resultsDir: 'allure-results' }],
   ],
   use: {
+    headless: true,
     baseURL: process.env.API_BASE_URL ?? 'https://jsonplaceholder.typicode.com',
   },
 });

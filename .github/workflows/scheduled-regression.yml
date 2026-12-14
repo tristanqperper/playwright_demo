@@ -24,6 +24,9 @@ jobs:
         id: install_dependencies
         run: npm ci
 
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
       - name: Run regression suite
         id: run_tests
         run: npm run test:regression
